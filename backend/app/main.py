@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pymongo.errors import PyMongoError
 from app.config import settings
 from app.db import close_db, ping_db
+from app.models import JobIn
 
 
 @asynccontextmanager
@@ -29,3 +30,9 @@ def health_db():
             detail=f"Database unavailable: {exc}",
         ) from exc
     return {"status": "ok", "database": db_name}
+
+
+@app.post("/validate/job", tags=["validation"])
+def validate_job_schema(job: JobIn):
+    """Temporary validation check endpoint for Part 6 schema verification."""
+    return {"valid": True, "job": job}
