@@ -1,0 +1,40 @@
+# Python / Backend
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Uploads & Runtime Artifacts
+uploads/
+backend/uploads/
+*.log
+
+# OS & Editor / Local Tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.atom8n/
+
+# Local roadmap notes (keep untracked if desired)
+TASKS.md
