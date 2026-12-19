@@ -4,6 +4,7 @@ from pymongo.errors import PyMongoError
 from app.config import settings
 from app.db import close_db, ping_db
 from app.models import JobIn
+from app.routers.resumes import router as resumes_router
 
 
 @asynccontextmanager
@@ -13,6 +14,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="AI Resume Analyzer", lifespan=lifespan)
+app.include_router(resumes_router)
 
 
 @app.get("/health")
