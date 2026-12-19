@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     llm_api_key: str = Field(min_length=1)
     llm_model: str = Field(min_length=1)
     mongo_uri: str = Field(min_length=1)
+    mongo_db_name: str = "ai_resume_analyzer"
     max_upload_mb: int = Field(default=5, ge=1, le=50)
     frontend_origin: str = "http://localhost:5173"
 
