@@ -1,13 +1,14 @@
 from pathlib import Path
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from app.config import settings
+from app.services.pdf_service import PDFExtractionError, extract_text
 
 router = APIRouter(prefix="/resumes", tags=["resumes"])
 
 
 @router.post("")
 async def upload_resume(file: UploadFile = File(...)):
-    """Accept a PDF resume upload and validate its type, signature, and size."""
+    """Accept a PDF resume upload, validate it, and extract readable text."""
     filename = file.filename or "resume.pdf"
     if file.content_type != "application/pdf" or Path(filename).suffix.lower() != ".pdf":
         raise HTTPException(status_code=415, detail="Only PDF files are allowed")
@@ -26,9 +27,17 @@ async def upload_resume(file: UploadFile = File(...)):
     if not data.lstrip().startswith(b"%PDF-"):
         raise HTTPException(status_code=415, detail="Invalid PDF file signature")
 
+    try:
+        raw_text = extract_text(data)
+    except PDFExtractionError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
     return {
         "filename": filename,
         "content_type": file.content_type,
         "file_size_bytes": len(data),
-        "status": "accepted",
+        "text_length": len(raw_text),
+        "text_preview": raw_text[:500],
+        "raw_text": raw_text,
+        "status": "extracted",
     }
