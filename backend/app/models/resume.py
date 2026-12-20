@@ -1,10 +1,12 @@
 from datetime import datetime
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from app.models.common import utc_now
 
 
 class ExperienceItem(BaseModel):
     """Single work experience entry extracted from a resume."""
+
+    model_config = ConfigDict(extra="forbid")
 
     company: str | None = None
     role: str | None = None
@@ -15,6 +17,8 @@ class ExperienceItem(BaseModel):
 class EducationItem(BaseModel):
     """Single education entry extracted from a resume."""
 
+    model_config = ConfigDict(extra="forbid")
+
     institution: str | None = None
     degree: str | None = None
     year: str | None = None
@@ -22,6 +26,8 @@ class EducationItem(BaseModel):
 
 class ProjectItem(BaseModel):
     """Single project entry extracted from a resume."""
+
+    model_config = ConfigDict(extra="forbid")
 
     name: str | None = None
     description: str | None = None
@@ -39,6 +45,8 @@ class RegexBaseline(BaseModel):
 
 class ParsedResume(BaseModel):
     """Merged candidate profile parsed from the resume."""
+
+    model_config = ConfigDict(extra="forbid")
 
     name: str | None = None
     email: str | None = None

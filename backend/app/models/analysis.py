@@ -1,10 +1,12 @@
 from datetime import datetime
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from app.models.common import utc_now
 
 
 class Evaluation(BaseModel):
     """Validated structured output produced by the LLM."""
+
+    model_config = ConfigDict(extra="forbid")
 
     match_score: int = Field(ge=0, le=100)
     matched_skills: list[str] = Field(default_factory=list)
